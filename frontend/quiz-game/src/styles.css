@@ -1,0 +1,38 @@
+/* Global Styles - Royal Theme */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Color Palette */
+:root {
+  --primary-dark: #1a0d2e;
+  --primary-royal: #5a2d82;
+  --primary-purple: #7c3aed;
+  --accent-gold: #fbbf24;
+  --accent-light-gold: #fef3c7;
+  --secondary-teal: #0d9488;
+  --text-dark: #1f2937;
+  --text-light: #f3f4f6;
+  --border-light: #e5e7eb;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #1a0d2e 0%, #2d1b4e 100%);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+app-root {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

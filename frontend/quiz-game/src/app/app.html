@@ -1,0 +1,30 @@
+<div *ngIf="!isLoggedIn">
+  <app-login (onLogin)="handleLogin($event)"></app-login>
+</div>
+
+<div *ngIf="isLoggedIn" class="app-container">
+  <nav class="navbar">
+    <div class="navbar-left">
+      <div class="navbar-brand">{{ title }}</div>
+      <div class="user-info">
+        Welcome, <strong>{{ currentUserName }}</strong>
+      </div>
+    </div>
+    <div class="navbar-buttons">
+      <button [class.active]="activeView === 'quiz'" (click)="switchView('quiz')" class="nav-btn">
+        Start Quiz
+      </button>
+      <button [class.active]="activeView === 'dashboard'" (click)="switchView('dashboard')" class="nav-btn">
+        Dashboard
+      </button>
+      <button (click)="logout()" class="nav-btn logout-btn">
+        Logout
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <app-quiz *ngIf="activeView === 'quiz'"></app-quiz>
+    <app-dashboard *ngIf="activeView === 'dashboard'"></app-dashboard>
+  </main>
+</div>

@@ -1,0 +1,209 @@
+<div class="quiz-container">
+  <!-- Welcome Screen -->
+  <div *ngIf="!quizStarted && !quizCompleted" class="welcome-screen">
+    <div class="welcome-content">
+      <div class="welcome-header">
+        <h1 class="title">🎯 Quiz Game</h1>
+        <p class="subtitle">Test your knowledge and challenge yourself!</p>
+        <p class="player-greeting">Welcome, <strong>{{ playerName }}</strong>! 👋</p>
+      </div>
+      
+      <div class="quiz-settings">
+        <div class="difficulty-and-count">
+          <div class="difficulty-selection">
+            <h3>Difficulty Level:</h3>
+            <div class="difficulty-grid">
+              <button 
+                *ngFor="let diff of difficulties"
+                class="difficulty-btn"
+                [class.active]="selectedDifficulty === diff.value"
+                (click)="selectedDifficulty = diff.value"
+                [disabled]="loading"
+              >
+                {{ diff.label }}
+              </button>
+            </div>
+          </div>
+
+          <div class="question-count-selection">
+            <h3>Number of Questions:</h3>
+            <div class="count-grid">
+              <button 
+                *ngFor="let count of questionCounts"
+                class="count-btn"
+                [class.active]="selectedQuestionCount === count"
+                (click)="selectedQuestionCount = count"
+                [disabled]="loading"
+              >
+                {{ count }} Questions
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Display selected options -->
+        <div class="selection-summary">
+          <p class="summary-text">
+            📋 {{ getDifficultyLabel() }} • {{ selectedQuestionCount }} Questions
+          </p>
+        </div>
+      </div>
+
+      <div class="category-section">
+        <h3 class="category-title">Select Your Category</h3>
+        <div class="category-grid">
+          <button 
+            *ngFor="let cat of categories"
+            class="category-btn"
+            [class.active]="selectedCategory === cat"
+            (click)="startQuiz(cat)"
+            [disabled]="loading"
+          >
+            <span class="category-icon">{{ getCategoryIcon(cat) }}</span>
+            <span class="category-name">{{ cat }}</span>
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Loading questions...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz Screen -->
+  <div *ngIf="quizStarted && !quizCompleted" class="quiz-screen">
+    <div class="quiz-header">
+      <h2>{{ selectedCategory }} Quiz</h2>
+      <div class="quiz-info">
+        <span class="player-name">👤 {{ playerName }}</span>
+        <span class="difficulty-badge" [class]="'difficulty-' + currentQuestion.difficultyLevel">
+          Difficulty: {{ currentQuestion.difficultyLevel }}/5
+        </span>
+        <span class="question-counter">Question {{ currentQuestionIndex + 1 }} / {{ questions.length }}</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="progress"></div>
+      </div>
+    </div>
+
+    <div class="question-container">
+      <div class="question-box">
+        <h3 class="question-text">{{ currentQuestion.text }}</h3>
+        
+        <div class="difficulty-badge" [class]="'difficulty-' + currentQuestion.difficultyLevel">
+          Difficulty: {{ currentQuestion.difficultyLevel }}/5
+        </div>
+
+        <div class="options">
+          <button 
+            class="option-btn"
+            [class.selected]="playerAnswers[currentQuestion.id] === 'A'"
+            (click)="selectAnswer('A')"
+          >
+            <span class="option-label">A.</span>
+            <span class="option-text">{{ currentQuestion.optionA }}</span>
+          </button>
+
+          <button 
+            class="option-btn"
+            [class.selected]="playerAnswers[currentQuestion.id] === 'B'"
+            (click)="selectAnswer('B')"
+          >
+            <span class="option-label">B.</span>
+            <span class="option-text">{{ currentQuestion.optionB }}</span>
+          </button>
+
+          <button 
+            class="option-btn"
+            [class.selected]="playerAnswers[currentQuestion.id] === 'C'"
+            (click)="selectAnswer('C')"
+          >
+            <span class="option-label">C.</span>
+            <span class="option-text">{{ currentQuestion.optionC }}</span>
+          </button>
+
+          <button 
+            class="option-btn"
+            [class.selected]="playerAnswers[currentQuestion.id] === 'D'"
+            (click)="selectAnswer('D')"
+          >
+            <span class="option-label">D.</span>
+            <span class="option-text">{{ currentQuestion.optionD }}</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="navigation-buttons">
+        <button 
+          class="btn btn-secondary"
+          (click)="previousQuestion()"
+          [disabled]="currentQuestionIndex === 0"
+        >
+          ← Previous
+        </button>
+
+        <button 
+          class="btn btn-primary"
+          (click)="nextQuestion()"
+        >
+          {{ currentQuestionIndex === questions.length - 1 ? 'Submit Quiz' : 'Next →' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Screen -->
+  <div *ngIf="quizCompleted" class="results-screen">
+    <div class="results-content">
+      <div class="results-header">
+        <h2>🎉 Quiz Completed!</h2>
+        <p class="player-result">{{ playerName }}, your result in {{ selectedCategory }} category:</p>
+      </div>
+
+      <div class="score-display">
+        <div class="score-circle">
+          <div class="score-value">{{ score }}/{{ questions.length }}</div>
+          <div class="score-percentage">{{ (score / questions.length * 100) | number: '1.0-0' }}%</div>
+        </div>
+      </div>
+
+      <div class="result-message">
+        <p *ngIf="(score / questions.length) >= 0.8" class="excellent">
+          Excellent! You're a quiz master! 🌟
+        </p>
+        <p *ngIf="(score / questions.length) >= 0.6 && (score / questions.length) < 0.8" class="good">
+          Good job! You did well! 👍
+        </p>
+        <p *ngIf="(score / questions.length) < 0.6" class="fair">
+          Nice try! Practice more to improve! 💪
+        </p>
+      </div>
+
+      <div class="result-details">
+        <h4>Your Answers:</h4>
+        <div class="answers-list">
+          <div *ngFor="let question of questions" class="answer-item" [class.correct]="playerAnswers[question.id] === question.correctAnswer">
+            <div class="answer-question">{{ question.text }}</div>
+            <div class="answer-info">
+              <span class="your-answer">Your answer: {{ playerAnswers[question.id] }}</span>
+              <span class="correct-answer">Correct: {{ question.correctAnswer }}</span>
+              <span class="status-icon">
+                <span *ngIf="playerAnswers[question.id] === question.correctAnswer" class="correct-icon">✓</span>
+                <span *ngIf="playerAnswers[question.id] !== question.correctAnswer" class="wrong-icon">✗</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button 
+        class="btn btn-primary btn-large"
+        (click)="resetQuiz()"
+      >
+        Take Another Quiz
+      </button>
+    </div>
+  </div>
+</div>
