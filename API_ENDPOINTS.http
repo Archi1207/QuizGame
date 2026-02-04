@@ -1,0 +1,47 @@
+@startsettings
+host = http://localhost:5000
+Authorization-Token = 
+
+###
+
+# Get all questions
+GET {{host}}/api/questions
+
+###
+
+# Get questions by category
+GET {{host}}/api/questions/category/Science
+
+###
+
+# Get a specific question
+GET {{host}}/api/questions/1
+
+###
+
+# Save quiz result
+POST {{host}}/api/results
+Content-Type: application/json
+
+{
+  "playerName": "John Doe",
+  "score": 7,
+  "totalQuestions": 8,
+  "completedAt": "2024-02-04T10:30:00Z",
+  "category": "Science"
+}
+
+###
+
+# Get leaderboard
+GET {{host}}/api/results/leaderboard
+
+###
+
+# Get leaderboard for specific category
+GET {{host}}/api/results/leaderboard?category=Science
+
+###
+
+# Get player result
+GET {{host}}/api/results/player/John%20Doe?category=Science
