@@ -43,7 +43,7 @@ namespace QuizGame.API.Services
             return Task.FromResult(recentPerformances);
         }
 
-        public Task<UserPerformance> GetBestPerformanceAsync(string userId)
+        public Task<UserPerformance?> GetBestPerformanceAsync(string userId)
         {
             var bestPerformance = _performances
                 .Where(p => p.UserId == userId)

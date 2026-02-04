@@ -6,7 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddScoped<IQuizService, QuizService>();
 builder.Services.AddScoped<IPerformanceService, PerformanceService>();
 builder.Services.AddControllers();
-builder.Services.AddOpenApi();
+// builder.Services.AddOpenApi();
 
 // Add CORS - MUST be before app.Build()
 builder.Services.AddCors(options =>
@@ -26,7 +26,7 @@ var app = builder.Build();
 // Configure the HTTP request pipeline
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    // app.MapOpenApi();
 }
 
 // Apply CORS BEFORE other middleware

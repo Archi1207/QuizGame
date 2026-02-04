@@ -4,7 +4,7 @@ namespace QuizGame.API.Models
     {
         public int Id { get; set; }
         public string UserId { get; set; } = "default_user";
-        public string Category { get; set; }
+        public string Category { get; set; } = string.Empty;
         public int DifficultyLevel { get; set; }
         public int TotalQuestions { get; set; }
         public int CorrectAnswers { get; set; }
