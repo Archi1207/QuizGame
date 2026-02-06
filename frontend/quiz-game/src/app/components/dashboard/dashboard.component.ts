@@ -64,7 +64,7 @@ import { PerformanceService, UserPerformance } from '../../services/performance.
                 </div>
                 <div class="detail-item">
                   <span class="label">Completed:</span>
-                  <span class="value">{{ formatDate(perf.completedAt) }}</span>
+                  <span class="value">{{ perf.completedAt ? formatDate(perf.completedAt) : 'N/A' }}</span>
                 </div>
               </div>
             </div>
@@ -378,9 +378,11 @@ export class DashboardComponent implements OnInit {
     console.log('📊 Dashboard: Loaded from localStorage:', userPerformances);
     
     if (userPerformances && userPerformances.length > 0) {
-      this.performances = userPerformances.sort((a, b) => 
-        new Date(b.completedAt).getTime() - new Date(a.completedAt).getTime()
-      );
+      this.performances = userPerformances.sort((a, b) => {
+        const timeB = b.completedAt ? new Date(b.completedAt).getTime() : 0;
+        const timeA = a.completedAt ? new Date(a.completedAt).getTime() : 0;
+        return timeB - timeA;
+      });
       this.totalQuizzes = userPerformances.length;
       this.calculateStats();
       console.log('✅ Dashboard: Data loaded successfully. Total quizzes:', this.totalQuizzes);
@@ -432,7 +434,7 @@ export class DashboardComponent implements OnInit {
     // Iterate from newest to oldest (reverse order)
     for (let i = performances.length - 1; i >= 0; i--) {
       const perf = performances[i];
-      const completedTime = new Date(perf.completedAt).getTime();
+      const completedTime = perf.completedAt ? new Date(perf.completedAt).getTime() : now;
       
       // Create a signature for this quiz attempt
       const signature = `${perf.category}_${perf.difficultyLevel}_${perf.correctAnswers}`;

@@ -30,7 +30,7 @@ export class QuizComponent implements OnInit {
   score: number = 0;
   quizStarted: boolean = false;
   quizCompleted: boolean = false;
-  playerAnswers: { [key: number]: string } = {};
+  playerAnswers: { [key: string]: string } = {};
   loading: boolean = false;
   startTime: number = 0;
   quizCompletedOnce: boolean = false; // Flag to prevent duplicate saves
@@ -129,7 +129,14 @@ export class QuizComponent implements OnInit {
 
   selectAnswer(answer: string) {
     const currentQuestion = this.questions[this.currentQuestionIndex];
-    this.playerAnswers[currentQuestion.id] = answer;
+    if (currentQuestion.id) {
+      this.playerAnswers[currentQuestion.id] = answer;
+    }
+  }
+
+  getAnswer(questionId: string | undefined): string {
+    if (!questionId) return '';
+    return this.playerAnswers[questionId] || '';
   }
 
   nextQuestion() {
@@ -157,7 +164,7 @@ export class QuizComponent implements OnInit {
     // Calculate score
     this.score = 0;
     this.questions.forEach((question) => {
-      if (this.playerAnswers[question.id] === question.correctAnswer) {
+      if (question.id && this.playerAnswers[question.id] === question.correctAnswer) {
         this.score++;
       }
     });
@@ -166,7 +173,7 @@ export class QuizComponent implements OnInit {
     const duration = Math.floor((Date.now() - this.startTime) / 1000);
     
     // Generate unique ID using timestamp
-    const uniqueId = Date.now();
+    const uniqueId = Date.now().toString();
     
     // Save to performance service for dashboard
     const performance: UserPerformance = {
@@ -194,11 +201,11 @@ export class QuizComponent implements OnInit {
         
         // Also try to save to backend results (optional, won't block)
         const result: QuizResult = {
-          id: 0,
+          id: undefined,
           playerName: this.playerName,
           score: this.score,
           totalQuestions: this.questions.length,
-          completedAt: new Date(),
+          completedAt: new Date().toISOString(),
           category: this.selectedCategory
         };
 

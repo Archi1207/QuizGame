@@ -5,7 +5,6 @@ namespace QuizGame.API.Models
         public static List<Question> GenerateQuestions()
         {
             var questions = new List<Question>();
-            int id = 1;
 
             // GEOGRAPHY - 150 questions (50 Easy, 50 Medium, 50 Hard)
             // Easy Geography
@@ -63,7 +62,7 @@ namespace QuizGame.API.Models
             };
 
             foreach (var q in geoEasy)
-                questions.Add(new Question { Id = id++, Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Geography", DifficultyLevel = q.Item1 });
+                questions.Add(new Question { Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Geography", DifficultyLevel = q.Item1 });
 
             // Medium Geography (50 questions)
             var geoMedium = new[] {
@@ -117,7 +116,7 @@ namespace QuizGame.API.Models
             };
 
             foreach (var q in geoMedium)
-                questions.Add(new Question { Id = id++, Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Geography", DifficultyLevel = q.Item1 });
+                questions.Add(new Question { Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Geography", DifficultyLevel = q.Item1 });
 
             // Hard Geography (50 questions)
             var geoHard = new[] {
@@ -174,7 +173,7 @@ namespace QuizGame.API.Models
             };
 
             foreach (var q in geoHard)
-                questions.Add(new Question { Id = id++, Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Geography", DifficultyLevel = q.Item1 });
+                questions.Add(new Question { Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Geography", DifficultyLevel = q.Item1 });
 
             // SCIENCE - 150 questions (50 Easy, 50 Medium, 50 Hard)
             var sciEasy = new[] {
@@ -333,11 +332,11 @@ namespace QuizGame.API.Models
             };
 
             foreach (var q in sciEasy)
-                questions.Add(new Question { Id = id++, Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Science", DifficultyLevel = q.Item1 });
+                questions.Add(new Question { Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Science", DifficultyLevel = q.Item1 });
             foreach (var q in sciMedium)
-                questions.Add(new Question { Id = id++, Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Science", DifficultyLevel = q.Item1 });
+                questions.Add(new Question { Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Science", DifficultyLevel = q.Item1 });
             foreach (var q in sciHard)
-                questions.Add(new Question { Id = id++, Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Science", DifficultyLevel = q.Item1 });
+                questions.Add(new Question { Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Science", DifficultyLevel = q.Item1 });
 
             // HISTORY - 150 questions (50 Easy, 50 Medium, 50 Hard)
             var histEasy = new[] {
@@ -494,11 +493,11 @@ namespace QuizGame.API.Models
             };
 
             foreach (var q in histEasy)
-                questions.Add(new Question { Id = id++, Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "History", DifficultyLevel = q.Item1 });
+                questions.Add(new Question { Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "History", DifficultyLevel = q.Item1 });
             foreach (var q in histMedium)
-                questions.Add(new Question { Id = id++, Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "History", DifficultyLevel = q.Item1 });
+                questions.Add(new Question { Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "History", DifficultyLevel = q.Item1 });
             foreach (var q in histHard)
-                questions.Add(new Question { Id = id++, Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "History", DifficultyLevel = q.Item1 });
+                questions.Add(new Question { Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "History", DifficultyLevel = q.Item1 });
 
             // LITERATURE - 150 questions (50 Easy, 50 Medium, 50 Hard)
             var litEasy = new[] {
@@ -656,11 +655,11 @@ namespace QuizGame.API.Models
             };
 
             foreach (var q in litEasy)
-                questions.Add(new Question { Id = id++, Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Literature", DifficultyLevel = q.Item1 });
+                questions.Add(new Question { Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Literature", DifficultyLevel = q.Item1 });
             foreach (var q in litMedium)
-                questions.Add(new Question { Id = id++, Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Literature", DifficultyLevel = q.Item1 });
+                questions.Add(new Question { Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Literature", DifficultyLevel = q.Item1 });
             foreach (var q in litHard)
-                questions.Add(new Question { Id = id++, Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Literature", DifficultyLevel = q.Item1 });
+                questions.Add(new Question { Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Literature", DifficultyLevel = q.Item1 });
 
             // ART - 150 questions (50 Easy, 50 Medium, 50 Hard)
             var artEasy = new[] {
@@ -817,11 +816,11 @@ namespace QuizGame.API.Models
             };
 
             foreach (var q in artEasy)
-                questions.Add(new Question { Id = id++, Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Art", DifficultyLevel = q.Item1 });
+                questions.Add(new Question { Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Art", DifficultyLevel = q.Item1 });
             foreach (var q in artMedium)
-                questions.Add(new Question { Id = id++, Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Art", DifficultyLevel = q.Item1 });
+                questions.Add(new Question { Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Art", DifficultyLevel = q.Item1 });
             foreach (var q in artHard)
-                questions.Add(new Question { Id = id++, Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Art", DifficultyLevel = q.Item1 });
+                questions.Add(new Question { Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Art", DifficultyLevel = q.Item1 });
 
             // MATHEMATICS - 150 questions (50 Easy, 50 Medium, 50 Hard)
             var mathEasy = new[] {
@@ -980,11 +979,11 @@ namespace QuizGame.API.Models
             };
 
             foreach (var q in mathEasy)
-                questions.Add(new Question { Id = id++, Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Mathematics", DifficultyLevel = q.Item1 });
+                questions.Add(new Question { Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Mathematics", DifficultyLevel = q.Item1 });
             foreach (var q in mathMedium)
-                questions.Add(new Question { Id = id++, Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Mathematics", DifficultyLevel = q.Item1 });
+                questions.Add(new Question { Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Mathematics", DifficultyLevel = q.Item1 });
             foreach (var q in mathHard)
-                questions.Add(new Question { Id = id++, Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Mathematics", DifficultyLevel = q.Item1 });
+                questions.Add(new Question { Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "Mathematics", DifficultyLevel = q.Item1 });
 
             // GENERAL KNOWLEDGE - 150 questions (50 Easy, 50 Medium, 50 Hard)
             var gkEasy = new[] {
@@ -1142,11 +1141,11 @@ namespace QuizGame.API.Models
             };
 
             foreach (var q in gkEasy)
-                questions.Add(new Question { Id = id++, Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "General Knowledge", DifficultyLevel = q.Item1 });
+                questions.Add(new Question { Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "General Knowledge", DifficultyLevel = q.Item1 });
             foreach (var q in gkMedium)
-                questions.Add(new Question { Id = id++, Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "General Knowledge", DifficultyLevel = q.Item1 });
+                questions.Add(new Question { Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "General Knowledge", DifficultyLevel = q.Item1 });
             foreach (var q in gkHard)
-                questions.Add(new Question { Id = id++, Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "General Knowledge", DifficultyLevel = q.Item1 });
+                questions.Add(new Question { Text = q.Item3, OptionA = q.Item4, OptionB = q.Item5, OptionC = q.Item6, OptionD = q.Item7, CorrectAnswer = q.Item8, Category = "General Knowledge", DifficultyLevel = q.Item1 });
 
             return questions;
         }

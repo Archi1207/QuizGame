@@ -9,10 +9,12 @@ namespace QuizGame.API.Controllers
     public class QuestionsController : ControllerBase
     {
         private readonly IQuizService _quizService;
+        private readonly ILogger<QuestionsController> _logger;
 
-        public QuestionsController(IQuizService quizService)
+        public QuestionsController(IQuizService quizService, ILogger<QuestionsController> logger)
         {
             _quizService = quizService;
+            _logger = logger;
         }
 
         [HttpGet]
@@ -47,18 +49,41 @@ namespace QuizGame.API.Controllers
             return Ok(questions);
         }
 
+        [HttpGet("random")]
+        public async Task<ActionResult<List<Question>>> GetRandomQuestions([FromQuery] int count = 10, [FromQuery] string? category = null, [FromQuery] int? difficulty = null)
+        {
+            var allQuestions = await _quizService.GetAllQuestionsAsync();
+            
+            // Filter by category
+            if (!string.IsNullOrEmpty(category))
+                allQuestions = allQuestions.Where(q => q.Category == category).ToList();
+            
+            // Filter by difficulty
+            if (difficulty.HasValue && difficulty.Value >= 1 && difficulty.Value <= 5)
+                allQuestions = allQuestions.Where(q => q.DifficultyLevel == difficulty.Value).ToList();
+
+            // Get random questions
+            var random = new Random();
+            var randomQuestions = allQuestions.OrderBy(x => random.Next()).Take(count).ToList();
+            
+            return Ok(randomQuestions);
+        }
+
         [HttpGet("{id}")]
-        public async Task<ActionResult<Question>> GetQuestionById(int id)
+        public async Task<ActionResult<Question>> GetQuestionById(string id)
         {
             var question = await _quizService.GetQuestionByIdAsync(id);
             if (question == null)
-                return NotFound();
+                return NotFound("Question not found");
             return Ok(question);
         }
 
         [HttpPost]
         public async Task<ActionResult<Question>> AddQuestion([FromBody] Question question)
         {
+            if (string.IsNullOrWhiteSpace(question.Text))
+                return BadRequest("Question text is required");
+            
             var result = await _quizService.AddQuestionAsync(question);
             return CreatedAtAction(nameof(GetQuestionById), new { id = result.Id }, result);
         }

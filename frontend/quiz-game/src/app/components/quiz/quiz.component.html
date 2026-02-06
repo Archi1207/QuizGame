@@ -99,7 +99,7 @@
         <div class="options">
           <button 
             class="option-btn"
-            [class.selected]="playerAnswers[currentQuestion.id] === 'A'"
+            [class.selected]="getAnswer(currentQuestion.id) === 'A'"
             (click)="selectAnswer('A')"
           >
             <span class="option-label">A.</span>
@@ -108,7 +108,7 @@
 
           <button 
             class="option-btn"
-            [class.selected]="playerAnswers[currentQuestion.id] === 'B'"
+            [class.selected]="getAnswer(currentQuestion.id) === 'B'"
             (click)="selectAnswer('B')"
           >
             <span class="option-label">B.</span>
@@ -117,7 +117,7 @@
 
           <button 
             class="option-btn"
-            [class.selected]="playerAnswers[currentQuestion.id] === 'C'"
+            [class.selected]="getAnswer(currentQuestion.id) === 'C'"
             (click)="selectAnswer('C')"
           >
             <span class="option-label">C.</span>
@@ -126,7 +126,7 @@
 
           <button 
             class="option-btn"
-            [class.selected]="playerAnswers[currentQuestion.id] === 'D'"
+            [class.selected]="getAnswer(currentQuestion.id) === 'D'"
             (click)="selectAnswer('D')"
           >
             <span class="option-label">D.</span>
@@ -184,14 +184,14 @@
       <div class="result-details">
         <h4>Your Answers:</h4>
         <div class="answers-list">
-          <div *ngFor="let question of questions" class="answer-item" [class.correct]="playerAnswers[question.id] === question.correctAnswer">
+          <div *ngFor="let question of questions" class="answer-item" [class.correct]="getAnswer(question.id) === question.correctAnswer">
             <div class="answer-question">{{ question.text }}</div>
             <div class="answer-info">
-              <span class="your-answer">Your answer: {{ playerAnswers[question.id] }}</span>
+              <span class="your-answer">Your answer: {{ getAnswer(question.id) }}</span>
               <span class="correct-answer">Correct: {{ question.correctAnswer }}</span>
               <span class="status-icon">
-                <span *ngIf="playerAnswers[question.id] === question.correctAnswer" class="correct-icon">✓</span>
-                <span *ngIf="playerAnswers[question.id] !== question.correctAnswer" class="wrong-icon">✗</span>
+                <span *ngIf="getAnswer(question.id) === question.correctAnswer" class="correct-icon">✓</span>
+                <span *ngIf="getAnswer(question.id) !== question.correctAnswer" class="wrong-icon">✗</span>
               </span>
             </div>
           </div>

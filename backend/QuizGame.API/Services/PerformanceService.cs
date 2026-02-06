@@ -1,3 +1,5 @@
+using MongoDB.Driver;
+using QuizGame.API.Data;
 using QuizGame.API.Models;
 
 namespace QuizGame.API.Services
@@ -7,58 +9,110 @@ namespace QuizGame.API.Services
         Task<UserPerformance> RecordPerformanceAsync(UserPerformance performance);
         Task<List<UserPerformance>> GetUserPerformanceAsync(string userId);
         Task<List<UserPerformance>> GetRecentPerformanceAsync(string userId, int days = 30);
-        Task<UserPerformance> GetBestPerformanceAsync(string userId);
+        Task<UserPerformance?> GetBestPerformanceAsync(string userId);
         Task<double> GetAverageScoreAsync(string userId);
     }
 
     public class PerformanceService : IPerformanceService
     {
-        // In-memory storage for demo (replace with database in production)
-        private static readonly List<UserPerformance> _performances = new();
+        private readonly IMongoDbContext _mongoDbContext;
+        private readonly ILogger<PerformanceService> _logger;
 
-        public Task<UserPerformance> RecordPerformanceAsync(UserPerformance performance)
+        public PerformanceService(IMongoDbContext mongoDbContext, ILogger<PerformanceService> logger)
         {
-            performance.Id = _performances.Count + 1;
-            performance.CompletedAt = DateTime.UtcNow;
-            _performances.Add(performance);
-            return Task.FromResult(performance);
+            _mongoDbContext = mongoDbContext;
+            _logger = logger;
         }
 
-        public Task<List<UserPerformance>> GetUserPerformanceAsync(string userId)
+        public async Task<UserPerformance> RecordPerformanceAsync(UserPerformance performance)
         {
-            var userPerformances = _performances
-                .Where(p => p.UserId == userId)
-                .OrderByDescending(p => p.CompletedAt)
-                .ToList();
-            return Task.FromResult(userPerformances);
+            try
+            {
+                performance.CompletedAt = DateTime.UtcNow;
+                await _mongoDbContext.UserPerformances.InsertOneAsync(performance);
+                _logger.LogInformation($"Recorded performance for user: {performance.UserId}");
+                return performance;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Error recording performance: {ex.Message}");
+                throw;
+            }
         }
 
-        public Task<List<UserPerformance>> GetRecentPerformanceAsync(string userId, int days = 30)
+        public async Task<List<UserPerformance>> GetUserPerformanceAsync(string userId)
         {
-            var cutoffDate = DateTime.UtcNow.AddDays(-days);
-            var recentPerformances = _performances
-                .Where(p => p.UserId == userId && p.CompletedAt >= cutoffDate)
-                .OrderByDescending(p => p.CompletedAt)
-                .ToList();
-            return Task.FromResult(recentPerformances);
+            try
+            {
+                var filter = Builders<UserPerformance>.Filter.Eq(p => p.UserId, userId);
+                return await _mongoDbContext.UserPerformances
+                    .Find(filter)
+                    .SortByDescending(p => p.CompletedAt)
+                    .ToListAsync();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Error getting user performance: {ex.Message}");
+                return new List<UserPerformance>();
+            }
         }
 
-        public Task<UserPerformance?> GetBestPerformanceAsync(string userId)
+        public async Task<List<UserPerformance>> GetRecentPerformanceAsync(string userId, int days = 30)
         {
-            var bestPerformance = _performances
-                .Where(p => p.UserId == userId)
-                .OrderByDescending(p => p.Score)
-                .FirstOrDefault();
-            return Task.FromResult(bestPerformance);
+            try
+            {
+                var cutoffDate = DateTime.UtcNow.AddDays(-days);
+                var filter = Builders<UserPerformance>.Filter.And(
+                    Builders<UserPerformance>.Filter.Eq(p => p.UserId, userId),
+                    Builders<UserPerformance>.Filter.Gte(p => p.CompletedAt, cutoffDate)
+                );
+                return await _mongoDbContext.UserPerformances
+                    .Find(filter)
+                    .SortByDescending(p => p.CompletedAt)
+                    .ToListAsync();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Error getting recent performance: {ex.Message}");
+                return new List<UserPerformance>();
+            }
         }
 
-        public Task<double> GetAverageScoreAsync(string userId)
+        public async Task<UserPerformance?> GetBestPerformanceAsync(string userId)
         {
-            var userPerformances = _performances.Where(p => p.UserId == userId).ToList();
-            if (userPerformances.Count == 0) return Task.FromResult(0.0);
-            
-            var averageScore = userPerformances.Average(p => p.Score);
-            return Task.FromResult(averageScore);
+            try
+            {
+                var filter = Builders<UserPerformance>.Filter.Eq(p => p.UserId, userId);
+                return await _mongoDbContext.UserPerformances
+                    .Find(filter)
+                    .SortByDescending(p => p.Score)
+                    .FirstOrDefaultAsync();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Error getting best performance: {ex.Message}");
+                return null;
+            }
+        }
+
+        public async Task<double> GetAverageScoreAsync(string userId)
+        {
+            try
+            {
+                var filter = Builders<UserPerformance>.Filter.Eq(p => p.UserId, userId);
+                var performances = await _mongoDbContext.UserPerformances
+                    .Find(filter)
+                    .ToListAsync();
+                
+                if (performances.Count == 0) return 0.0;
+                
+                return performances.Average(p => p.Score);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Error getting average score: {ex.Message}");
+                return 0.0;
+            }
         }
     }
 }

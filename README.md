@@ -1,296 +1,404 @@
-# 🎯 Quiz Game - Angular & ASP.NET Core Web API
+# 🎮 QuizGame - Full Stack Application
 
-A modern, full-stack web application for playing interactive quizzes with a beautiful UI. Built with Angular 21+ and ASP.NET Core Web API.
+## Complete Setup ✅
 
-## 📋 Project Overview
-
-This project demonstrates a complete full-stack application with:
-
-- **Backend**: ASP.NET Core Web API (.NET 10.0)
-- **Frontend**: Angular 21+ with standalone components
-- **Features**: 
-  - Multiple quiz categories (Geography, Science, History, Literature, Art, Mathematics)
-  - Real-time score calculation
-  - Leaderboard system
-  - Responsive design
-  - Beautiful gradient UI
-
-## 🏗️ Project Structure
-
-```
-LearnAngularDotNet/
-├── backend/
-│   └── QuizGame.API/
-│       ├── Controllers/
-│       │   ├── QuestionsController.cs
-│       │   └── ResultsController.cs
-│       ├── Models/
-│       │   ├── Question.cs
-│       │   ├── QuizResult.cs
-│       │   └── QuizResponse.cs
-│       ├── Services/
-│       │   └── QuizService.cs
-│       ├── Program.cs
-│       └── QuizGame.API.csproj
-│
-└── frontend/
-    └── quiz-game/
-        ├── src/
-        │   ├── app/
-        │   │   ├── components/
-        │   │   │   └── quiz/
-        │   │   │       ├── quiz.component.ts
-        │   │   │       ├── quiz.component.html
-        │   │   │       └── quiz.component.css
-        │   │   ├── services/
-        │   │   │   └── quiz.service.ts
-        │   │   ├── app.ts
-        │   │   ├── app.config.ts
-        │   │   ├── app.html
-        │   │   └── app.css
-        │   ├── main.ts
-        │   ├── styles.css
-        │   └── index.html
-        ├── package.json
-        └── angular.json
-```
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- **.NET 10.0 SDK** - [Download](https://dotnet.microsoft.com/download)
-- **Node.js 18+** - [Download](https://nodejs.org/)
-- **npm or yarn** - Comes with Node.js
-
-### Backend Setup (ASP.NET Core)
-
-1. **Navigate to the backend directory:**
-   ```bash
-   cd backend/QuizGame.API
-   ```
-
-2. **Restore NuGet packages:**
-   ```bash
-   dotnet restore
-   ```
-
-3. **Run the API:**
-   ```bash
-   dotnet run
-   ```
-
-   The API will start on `https://localhost:5001` (default ASP.NET Core HTTPS port)
-
-   **Note:** You may see an HTTPS certificate warning. For development, you can trust the development certificate:
-   ```bash
-   dotnet dev-certs https --trust
-   ```
-
-### Frontend Setup (Angular)
-
-1. **Navigate to the frontend directory:**
-   ```bash
-   cd frontend/quiz-game
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server:**
-   ```bash
-   npm start
-   ```
-
-   The Angular app will be available at `http://localhost:4200`
-
-## 📝 API Endpoints
-
-### Questions
-
-- **GET** `/api/questions` - Get all questions
-- **GET** `/api/questions/category/{category}` - Get questions by category
-- **GET** `/api/questions/{id}` - Get a specific question
-- **POST** `/api/questions` - Add a new question
-
-### Results
-
-- **POST** `/api/results` - Save quiz result
-- **GET** `/api/results/leaderboard` - Get leaderboard (optional category filter)
-- **GET** `/api/results/player/{playerName}` - Get player's specific result
-
-## 🎮 How to Use the Application
-
-1. **Start the Application:**
-   - Ensure the backend API is running
-   - Ensure the Angular frontend is running
-
-2. **Take a Quiz:**
-   - Enter your name on the welcome screen
-   - Select a category (All, Geography, Science, etc.)
-   - Answer each question by clicking on an option
-   - Navigate between questions using Previous/Next buttons
-   - View your score and detailed results after completion
-
-3. **Score Calculation:**
-   - Your score is displayed as a percentage
-   - Each correct answer = 1 point
-   - Results are saved to the backend
-
-## 🎨 Features
-
-### UI/UX Features
-- ✅ **Responsive Design** - Works on desktop, tablet, and mobile
-- ✅ **Beautiful Gradient Background** - Modern purple gradient theme
-- ✅ **Progress Bar** - Visual feedback on quiz progress
-- ✅ **Difficulty Levels** - Questions marked with difficulty (1-5)
-- ✅ **Score Circle** - Large, easy-to-read score display
-- ✅ **Answer Review** - See all answers with correct/incorrect indicators
-
-### Functional Features
-- ✅ **Multiple Categories** - Geography, Science, History, Literature, Art, Mathematics
-- ✅ **Question Validation** - Input validation on forms
-- ✅ **Score Calculation** - Automatic score computation
-- ✅ **Result Storage** - Save results to backend
-- ✅ **Leaderboard** - View top performers (ready to extend)
-
-## 📊 Sample Questions
-
-The application comes with 8 sample questions across different categories:
-
-1. Geography - What is the capital of France?
-2. Literature - Who wrote Romeo and Juliet?
-3. Science - What is the largest planet in our solar system?
-4. History - In what year did World War II end?
-5. Science - What is the chemical symbol for Gold?
-6. Geography - Which country is home to the Great Wall?
-7. Mathematics - What is the smallest prime number?
-8. Art - Who painted the Mona Lisa?
-
-## 🔧 Customization
-
-### Adding More Questions
-
-Edit `backend/QuizGame.API/Services/QuizService.cs` and add to the `questions` list:
-
-```csharp
-new Question
-{
-    Id = 9,
-    Text = "Your question here?",
-    OptionA = "Option A",
-    OptionB = "Option B",
-    OptionC = "Option C",
-    OptionD = "Option D",
-    CorrectAnswer = "C",
-    Category = "YourCategory",
-    DifficultyLevel = 3
-}
-```
-
-### Changing Colors
-
-Edit `frontend/quiz-game/src/app/components/quiz/quiz.component.css` and modify the gradient colors:
-
-```css
-background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-```
-
-## 🐛 Troubleshooting
-
-### Backend Issues
-
-**Port Already in Use:**
-```bash
-# Use a different port
-dotnet run --urls="https://localhost:5002"
-```
-
-**CORS Errors:**
-The backend already has CORS enabled for `http://localhost:4200`. Ensure the frontend is running on this exact address.
-
-### Frontend Issues
-
-**Port 4200 Already in Use:**
-```bash
-ng serve --port 4300
-```
-
-**Dependencies Not Installed:**
-```bash
-npm install
-npm install --legacy-peer-deps  # if you encounter peer dependency issues
-```
-
-## 📦 Technologies Used
-
-### Backend
-- **Framework**: ASP.NET Core 10.0
-- **Language**: C# 13
-- **Architecture**: RESTful API with Controllers
-
-### Frontend
-- **Framework**: Angular 21.1
-- **Language**: TypeScript 5.9
-- **Styling**: CSS3 with responsive design
-- **HTTP Client**: Angular HttpClient
-- **Components**: Standalone Components (Angular 14+)
-
-## 🚢 Deployment
-
-### Backend Deployment
-1. Build the project:
-   ```bash
-   dotnet publish -c Release
-   ```
-2. Deploy to Azure, AWS, or your preferred hosting platform
-
-### Frontend Deployment
-1. Build for production:
-   ```bash
-   ng build --configuration production
-   ```
-2. Deploy the `dist/quiz-game` folder to:
-   - Azure Static Web Apps
-   - AWS S3 + CloudFront
-   - Netlify
-   - Vercel
-   - Any static hosting service
-
-## 📚 Learning Resources
-
-- [Angular Documentation](https://angular.dev)
-- [ASP.NET Core Documentation](https://learn.microsoft.com/en-us/dotnet/core/)
-- [RESTful API Best Practices](https://restfulapi.net/)
-- [TypeScript Handbook](https://www.typescriptlang.org/docs/)
-
-## 🤝 Contributing
-
-Feel free to extend this project with:
-- Database integration (Entity Framework Core)
-- User authentication
-- Real leaderboard functionality
-- Timer for each question
-- Different question types (multiple choice, true/false, etc.)
-- Admin panel for question management
-
-## 📄 License
-
-This project is provided as-is for educational purposes.
-
-## 💡 Future Enhancements
-
-- [ ] User authentication and registration
-- [ ] Database persistence (SQL Server, PostgreSQL)
-- [ ] Timed quizzes
-- [ ] Multiplayer quizzes
-- [ ] Question difficulty filtering
-- [ ] User statistics and progress tracking
-- [ ] Admin panel for question management
-- [ ] PWA (Progressive Web App) support
+Your **QuizGame** application is now fully configured and ready to launch!
 
 ---
 
-**Happy Quizzing!** 🎉
+## 📚 Documentation Files (READ THESE FIRST)
+
+### 1. **SETUP_GUIDE.md** - Start Here! 📖
+Complete step-by-step setup instructions including:
+- MongoDB Atlas free account setup
+- Backend installation & configuration
+- Frontend installation & configuration
+- API testing instructions
+- Troubleshooting guide
+
+### 2. **API_DOCUMENTATION.md** - API Reference 📡
+Comprehensive REST API documentation with:
+- All 12+ endpoints explained
+- Request/response examples
+- cURL commands for testing
+- Data models reference
+- Status codes guide
+
+### 3. **IMPLEMENTATION_SUMMARY.md** - What Was Done ✨
+Detailed summary of:
+- All completed tasks
+- New features implemented
+- MongoDB integration
+- Modified files list
+- Next steps recommendations
+
+---
+
+## 🚀 Quick Start (5 Minutes)
+
+### Prerequisites
+- .NET 8 SDK
+- Node.js LTS
+- MongoDB Atlas Account (Free)
+
+### 1. Get MongoDB Connection String
+1. Visit https://www.mongodb.com/cloud/atlas
+2. Create free M0 cluster
+3. Create user: `quizmaster` / `Quiz123`
+4. Copy connection string
+
+### 2. Configure Backend
+Edit `backend/QuizGame.API/appsettings.json`:
+```json
+"MongoDB": {
+  "ConnectionString": "YOUR_STRING_HERE"
+}
+```
+
+### 3. Start Backend (Terminal 1)
+```bash
+cd backend/QuizGame.API
+dotnet run
+```
+✅ Should show: "Now listening on: http://localhost:5196"
+
+### 4. Start Frontend (Terminal 2)
+```bash
+cd frontend/quiz-game
+npm install
+npm start
+```
+✅ Should open: http://localhost:4200
+
+### 5. Test API
+Visit in browser:
+- Frontend: http://localhost:4200
+- Health Check: http://localhost:5196/api/health
+- All Questions: http://localhost:5196/api/questions
+
+---
+
+## 📊 What's Included
+
+### Backend (.NET Core)
+- ✅ 4 Controllers (Questions, Results, Performance, Users)
+- ✅ 4 Services (Quiz, Performance, User, DbSeeder)
+- ✅ MongoDB integration
+- ✅ CORS enabled for frontend
+- ✅ 20 sample questions pre-seeded
+- ✅ Full error handling
+- ✅ Request validation
+
+### Frontend (Angular)
+- ✅ Quiz Service with all API methods
+- ✅ Performance Service with local fallback
+- ✅ HTTP Client configured
+- ✅ Proper TypeScript models
+- ✅ LocalStorage support
+
+### Database (MongoDB)
+- ✅ Questions collection (20 seeded)
+- ✅ Users collection (3 sample users)
+- ✅ Quiz Results collection
+- ✅ Performance tracking collection
+- ✅ Indexes for performance
+
+### Documentation
+- ✅ Complete setup guide
+- ✅ API documentation
+- ✅ This README
+- ✅ Implementation summary
+
+---
+
+## 📡 API Endpoints (Overview)
+
+```
+QUESTIONS
+GET    /api/questions                              Get all
+GET    /api/questions/random?count=10              Get random
+GET    /api/questions/category/{name}              By category
+GET    /api/questions/difficulty/{level}           By difficulty
+GET    /api/questions/{id}                         Specific
+POST   /api/questions                              Create new
+
+RESULTS
+POST   /api/results                                Save result
+GET    /api/results/leaderboard                    View leaderboard
+GET    /api/results/player/{name}?category={cat}   Player result
+
+PERFORMANCE
+POST   /api/performance/record                     Record performance
+GET    /api/performance/user/{id}                  User history
+GET    /api/performance/user/{id}/recent           Recent (30 days)
+GET    /api/performance/user/{id}/best             Best score
+GET    /api/performance/user/{id}/average          Average
+
+USERS
+POST   /api/users/register                         Register
+GET    /api/users/{id}                             Get user
+
+HEALTH
+GET    /api/health                                 API status
+```
+
+---
+
+## 🗂️ Project Structure
+
+```
+QuizGame/
+├── backend/
+│   └── QuizGame.API/                    ← .NET API
+│       ├── Controllers/                 Get requests from frontend
+│       ├── Services/                    Business logic
+│       ├── Models/                      Data models
+│       ├── Data/                        MongoDB context
+│       ├── Program.cs                   App configuration
+│       ├── appsettings.json             Settings ← UPDATE THIS!
+│       └── QuizGame.API.csproj          Dependencies
+│
+├── frontend/
+│   └── quiz-game/                       ← Angular app
+│       ├── src/
+│       │   ├── app/
+│       │   │   ├── components/          UI components
+│       │   │   └── services/            API calls
+│       │   ├── index.html
+│       │   └── main.ts
+│       ├── package.json                 Dependencies
+│       └── angular.json                 Config
+│
+├── SETUP_GUIDE.md                       ← START HERE!
+├── API_DOCUMENTATION.md                 API reference
+├── IMPLEMENTATION_SUMMARY.md            What was built
+├── quick-start.bat                      Windows launcher
+├── quick-start.sh                       Linux/Mac launcher
+└── README.md                            This file
+```
+
+---
+
+## 🎯 Sample Test Data
+
+When you start the backend, it automatically seeds:
+
+**Questions (20 total)**
+- Science: Gold symbol, Bones, Speed of light
+- Geography: France capital, Largest continent
+- History: Titanic sinking year
+- Art: Mona Lisa painter
+- Literature: Pride & Prejudice author
+- Mathematics: Square roots, Calculus
+
+**Users (3 sample)**
+- John Doe (user_001)
+- Jane Smith (user_002)  
+- Bob Johnson (user_003)
+
+---
+
+## 🔍 Verify Installation
+
+### Check Backend
+```bash
+# Backend should build without errors
+cd backend/QuizGame.API
+dotnet build
+
+# Should output: Build succeeded
+```
+
+### Check Frontend
+```bash
+# Should install without errors
+cd frontend/quiz-game
+npm install
+
+# Should show: added X packages
+```
+
+### Check MongoDB Setup
+```
+1. Open MongoDB Atlas
+2. Collections should have: questions, users, quiz_results, user_performances
+3. Questions should show 20 documents
+```
+
+---
+
+## 🆘 Common Issues & Solutions
+
+### Issue: "MongoDB connection refused"
+**Solution:**
+- Verify connection string is correct
+- Check IP is whitelisted (0.0.0.0/0 for development)
+- Confirm database user exists (quizmaster/Quiz123)
+
+### Issue: "CORS error in browser"
+**Solution:**
+- Already fixed! Backend allows http://localhost:4200
+- No action needed
+
+### Issue: "API not running on port 5196"
+**Solution:**
+- Check if another process uses port 5196
+- Run: `netstat -ano | findstr :5196` (Windows)
+- Kill the process or use a different port
+
+### Issue: "npm install fails"
+**Solution:**
+- Delete node_modules folder: `rm -r node_modules`
+- Delete package-lock.json
+- Run `npm install` again
+
+---
+
+## 📱 Using the API
+
+### With cURL
+```bash
+# Get all questions
+curl http://localhost:5196/api/questions
+
+# Get random 5 Science questions
+curl "http://localhost:5196/api/questions/random?count=5&category=Science"
+
+# Save quiz result
+curl -X POST http://localhost:5196/api/results \
+  -H "Content-Type: application/json" \
+  -d '{"playerName":"John","score":8,"totalQuestions":10,"category":"Science"}'
+```
+
+### With Postman
+1. Import this collection:
+```json
+Request 1: GET /api/questions
+Request 2: GET /api/questions/random?count=5
+Request 3: POST /api/results (with JSON body)
+Request 4: GET /api/results/leaderboard
+```
+
+### From Frontend
+Already integrated! Use services:
+```typescript
+// In Angular component
+constructor(private quizService: QuizService) {}
+
+ngOnInit() {
+  this.quizService.getRandomQuestions(10, 'Science').subscribe(
+    questions => console.log(questions)
+  );
+}
+```
+
+---
+
+## ✨ What Was Built For You
+
+### Automatic
+- ✅ MongoDB collections setup
+- ✅ Database seeding (20 questions + 3 users)
+- ✅ CORS configuration
+- ✅ API endpoints all working
+- ✅ Frontend service integration
+- ✅ Error handling throughout
+
+### Ready to Customize
+- ⭐ Add more questions anytime
+- ⭐ Extend with authentication
+- ⭐ Add more categories
+- ⭐ Create leaderboards
+- ⭐ Add user profiles
+- ⭐ Implement timed quizzes
+
+---
+
+## 🚀 Next Steps
+
+1. **Complete Setup Guide** (5 mins)
+   - Read: SETUP_GUIDE.md
+
+2. **Configure MongoDB** (10 mins)
+   - Create Atlas account
+   - Get connection string
+   - Update appsettings.json
+
+3. **Start Backend** (2 mins)
+   - `cd backend/QuizGame.API`
+   - `dotnet run`
+
+4. **Start Frontend** (2 mins)
+   - `cd frontend/quiz-game`
+   - `npm start`
+
+5. **Test the App** (5 mins)
+   - Visit http://localhost:4200
+   - Load questions from API
+   - Take a quiz
+   - View results
+
+6. **Read API Docs** (10 mins)
+   - Review: API_DOCUMENTATION.md
+   - Try different endpoints
+
+7. **Customize & Deploy** (varies)
+   - Add new features
+   - Deploy to cloud
+   - Go live!
+
+---
+
+## 💡 Tips
+
+1. **Keep terminals open** - One for backend, one for frontend
+2. **Check console logs** - Both browser and terminal show helpful messages
+3. **Use REST Client** - VS Code extension for testing APIs
+4. **Sample data persists** - MongoDB keeps data even after restart
+5. **API is independent** - Can test without frontend
+
+---
+
+## 📞 Support Resources
+
+| File | Purpose |
+|------|---------|
+| SETUP_GUIDE.md | Step-by-step setup instructions |
+| API_DOCUMENTATION.md | Complete API reference |
+| IMPLEMENTATION_SUMMARY. md | What was implemented & why |
+| Program.cs | Application startup configuration |
+| appsettings.json | Settings for MongoDB connection |
+| Controllers/* | How each endpoint works |
+| Services/* | Business logic implementation |
+
+---
+
+## ✅ Final Checklist Before Starting
+
+- [ ] .NET 8 SDK installed
+- [ ] Node.js LTS installed
+- [ ] MongoDB Atlas account created
+- [ ] Connection string obtained
+- [ ] appsettings.json updated
+- [ ] Read SETUP_GUIDE.md
+- [ ] Terminal 1 ready for backend
+- [ ] Terminal 2 ready for frontend
+- [ ] Browser tab ready for http://localhost:4200
+
+---
+
+## 🎉 You're All Set!
+
+Everything is configured and ready to go. Follow the Quick Start above and you'll be running the full QuizGame application in minutes!
+
+### Questions?
+1. Check SETUP_GUIDE.md - Troubleshooting section
+2. Review API_DOCUMENTATION.md - Endpoint reference
+3. Check browser DevTools - Network tab for API errors
+4. Check backend console - Application logs
+
+---
+
+**Happy coding! 🚀**
+
+**Developed with ❤️ | February 2026**

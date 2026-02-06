@@ -3,14 +3,14 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject } from 'rxjs';
 
 export interface UserPerformance {
-  id: number;
+  id?: string;
   userId: string;
   category: string;
   difficultyLevel: number;
   totalQuestions: number;
   correctAnswers: number;
   score: number;
-  completedAt: string;
+  completedAt?: string;
   duration: string;
 }
 
@@ -60,13 +60,15 @@ export class PerformanceService {
           next: (data) => {
             console.log('✅ Saved to backend API');
             this.saveToLocalStorage(performanceWithUserId);
+            this.notifyPerformanceUpdated();
             observer.next(data);
             observer.complete();
           },
           error: (err) => {
-            console.warn('⚠️ Backend API failed, saving to localStorage');
+            console.warn('⚠️ Backend API failed, saving to localStorage', err);
             // If API fails, save to localStorage as fallback
             this.saveToLocalStorage(performanceWithUserId);
+            this.notifyPerformanceUpdated();
             observer.next(performanceWithUserId);
             observer.complete();
           }
@@ -80,7 +82,7 @@ export class PerformanceService {
       const performances = JSON.parse(existingData);
       performances.push({
         ...performance,
-        id: performances.length + 1,
+        id: performance.id || `local_${performances.length + 1}`,
         savedLocally: true
       });
       localStorage.setItem('userPerformances', JSON.stringify(performances));
@@ -104,7 +106,7 @@ export class PerformanceService {
             observer.complete();
           },
           error: (err) => {
-            console.warn('⚠️ Backend API failed, loading from localStorage');
+            console.warn('⚠️ Backend API failed, loading from localStorage', err);
             // If API fails, load from localStorage
             const data = this.loadFromLocalStorage();
             observer.next(data);
@@ -127,21 +129,65 @@ export class PerformanceService {
   }
 
   getRecentPerformance(days: number = 30): Observable<UserPerformance[]> {
-    return this.http.get<UserPerformance[]>(
-      `${this.apiUrl}/user/${this.getCurrentUserId()}/recent?days=${days}`
-    );
+    return new Observable(observer => {
+      this.http.get<UserPerformance[]>(
+        `${this.apiUrl}/user/${this.getCurrentUserId()}/recent?days=${days}`
+      ).subscribe({
+        next: (data) => {
+          observer.next(data);
+          observer.complete();
+        },
+        error: (err) => {
+          console.warn('⚠️ Could not load recent performance');
+          const data = this.loadFromLocalStorage();
+          observer.next(data);
+          observer.complete();
+        }
+      });
+    });
   }
 
   getBestPerformance(): Observable<UserPerformance> {
-    return this.http.get<UserPerformance>(
-      `${this.apiUrl}/user/${this.getCurrentUserId()}/best`
-    );
+    return new Observable(observer => {
+      this.http.get<UserPerformance>(
+        `${this.apiUrl}/user/${this.getCurrentUserId()}/best`
+      ).subscribe({
+        next: (data) => {
+          observer.next(data);
+          observer.complete();
+        },
+        error: () => {
+          const performances = this.loadFromLocalStorage();
+          if (performances.length > 0) {
+            // Find best score
+            const best = performances.reduce((max, p) => p.score > max.score ? p : max);
+            observer.next(best);
+          }
+          observer.complete();
+        }
+      });
+    });
   }
 
   getAverageScore(): Observable<{ userId: string; averageScore: number }> {
-    return this.http.get<{ userId: string; averageScore: number }>(
-      `${this.apiUrl}/user/${this.getCurrentUserId()}/average`
-    );
+    return new Observable(observer => {
+      this.http.get<{ userId: string; averageScore: number }>(
+        `${this.apiUrl}/user/${this.getCurrentUserId()}/average`
+      ).subscribe({
+        next: (data) => {
+          observer.next(data);
+          observer.complete();
+        },
+        error: () => {
+          const performances = this.loadFromLocalStorage();
+          const avg = performances.length > 0 
+            ? performances.reduce((sum, p) => sum + p.score, 0) / performances.length 
+            : 0;
+          observer.next({ userId: this.getCurrentUserId(), averageScore: avg });
+          observer.complete();
+        }
+      });
+    });
   }
 
   getDifficultyLabel(level: number): string {
@@ -158,4 +204,3 @@ export class PerformanceService {
     return (performance.correctAnswers * 100) / performance.totalQuestions;
   }
 }
-

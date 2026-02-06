@@ -1,10 +1,21 @@
+using QuizGame.API.Data;
 using QuizGame.API.Services;
+using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Configure MongoDB settings
+builder.Services.Configure<MongoDbSettings>(
+    builder.Configuration.GetSection("MongoDB"));
+
+// Add MongoDB Context
+builder.Services.AddSingleton<IMongoDbContext, MongoDbContext>();
 
 // Add services to the container
 builder.Services.AddScoped<IQuizService, QuizService>();
 builder.Services.AddScoped<IPerformanceService, PerformanceService>();
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<DbSeeder>();
 builder.Services.AddControllers();
 // builder.Services.AddOpenApi();
 
@@ -12,16 +23,45 @@ builder.Services.AddControllers();
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAngular",
-        builder =>
+        policyBuilder =>
         {
-            builder.WithOrigins("http://localhost:4200")
-                   .AllowAnyMethod()
-                   .AllowAnyHeader()
-                   .AllowCredentials();
+            // Allow any origin from localhost (any port) for development
+            policyBuilder
+                .SetIsOriginAllowed(origin =>
+                {
+                    if (string.IsNullOrEmpty(origin)) return false;
+                    try
+                    {
+                        var uri = new Uri(origin);
+                        return uri.Host.Equals("localhost", StringComparison.OrdinalIgnoreCase);
+                    }
+                    catch
+                    {
+                        return false;
+                    }
+                })
+                .AllowAnyMethod()
+                .AllowAnyHeader()
+                .AllowCredentials();
         });
 });
 
 var app = builder.Build();
+
+// Seed MongoDB database with initial data
+using (var scope = app.Services.CreateScope())
+{
+    var seeder = scope.ServiceProvider.GetRequiredService<DbSeeder>();
+    try
+    {
+        await seeder.SeedAsync();
+        Console.WriteLine("✅ MongoDB seeded with initial data");
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"❌ Error seeding database: {ex.Message}");
+    }
+}
 
 // Configure the HTTP request pipeline
 if (app.Environment.IsDevelopment())
